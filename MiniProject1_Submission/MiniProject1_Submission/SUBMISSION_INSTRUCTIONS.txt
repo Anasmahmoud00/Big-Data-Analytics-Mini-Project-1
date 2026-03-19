@@ -1,0 +1,72 @@
+# 📬 FINAL SUBMISSION GUIDE - Mini Project 1
+## The Digital Librarian: Distributed Reverse Indexing
+
+**Created:** March 19, 2026 (Final Audit Complete)
+
+---
+
+## ✅ Final Folder Contents (Ready to ZIP)
+
+Your `MiniProject1_Submission` folder should now look exactly like this:
+
+```
+MiniProject1_Submission/
+├── Source_Code/
+│   ├── mapper.py              ✅ Verified
+│   ├── reducer.py             ✅ Verified
+│   ├── stopwords.txt          ✅ Verified
+│   └── run.sh                 ✅ Verified
+│
+├── Resources/
+│   └── stopwords.txt          ✅ Verified
+│
+├── README.md                  ✅ Clear Instructions
+├── Combined_Performance_Report.md        🚀 ALREADY FILLED WITH REAL DATA
+├── Combined_Test_Results_with_Graphs.md  🚀 ALREADY FILLED WITH REAL DATA
+├── Graphs.html                📊 Charts for screenshots
+└── SUBMISSION_INSTRUCTIONS.txt  ← This file
+```
+
+---
+
+## 🎯 Final 2 Steps for You
+
+### Step 1: Create PDF Reports (5 minutes)
+
+1. **Open:** `Combined_Performance_Report.md`.
+2. **Copy** all text to Microsoft Word or Google Docs.
+3. **Fill in** your name and student ID at the top.
+4. **Export as PDF:** `Performance_Report.pdf`.
+5. **Repeat** the same for `Combined_Test_Results_with_Graphs.md` and save as `Test_Results.pdf`.
+
+*(Optional: You can merge them into one PDF if you prefer using an online tool).*
+
+### Step 2: Create ZIP and Submit (2 minutes)
+
+1. **Keep** the PDF(s) in the folder.
+2. **Select all files** (Source_Code, Resources, README, PDFs).
+3. **Right-click** → Send to → Compressed (zipped) folder.
+4. **Name it:** `MiniProject1_Submission.zip`.
+5. **Upload** to your course portal before 11:59 PM.
+
+---
+
+## 📊 Summary of Data (Already in your Reports)
+
+- **10 Books Trail:** 10.6s (1 node), 10.5s (2 nodes), 9.4s (3 nodes).
+- **25 Books Trail:** 18.99s (3 nodes).
+- **Words Indexed:** 21,965 and 41,059.
+- **Preprocessing Gain:** 28% and 55% reduction.
+
+---
+
+## ✅ Final Checklist
+
+- [x] ✅ Source code correct & verified.
+- [x] ✅ Stop-word extraction implemented & quantified.
+- [x] ✅ Scalability analysis data included for both trials.
+- [x] ✅ All report sections covered (15/15 Marks).
+- [ ] ⏳ You: Create PDF(s) from the combined .md files.
+- [ ] ⏳ You: Create ZIP and submit!
+
+**Good luck with the submission!** 🚀
