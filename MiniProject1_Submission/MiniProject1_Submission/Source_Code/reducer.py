@@ -18,13 +18,13 @@ def main():
         if not line:
             continue
         
-        # Parse input: word<TAB>document
+        # Parse input: word<TAB>value (value can be doc or doc:count)
         try:
             parts = line.split('\t', 1)
             if len(parts) != 2:
                 continue
             
-            word, doc = parts
+            word, val = parts
         except ValueError:
             continue
         
@@ -42,8 +42,13 @@ def main():
             # Reset for new word
             doc_counts = defaultdict(int)
         
-        # Count this document for the current word
-        doc_counts[doc] += 1
+        # Aggregate counts
+        if ':' in val:
+            d_name, d_count = val.split(':', 1)
+            doc_counts[d_name] += int(d_count)
+        else:
+            doc_counts[val] += 1
+            
         current_word = word
     
     # Don't forget the last word!

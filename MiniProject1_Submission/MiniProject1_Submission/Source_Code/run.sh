@@ -29,16 +29,21 @@ echo "Removing existing output directory..."
 hdfs dfs -rm -r -f $OUTPUT_HDFS > /dev/null 2>&1
 
 # Run the MapReduce job using Hadoop Streaming
-echo "Starting MapReduce job..."
+echo "Starting MapReduce job from $SCRIPT_DIR..."
 echo ""
+
+cd "$SCRIPT_DIR"
 
 hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming*.jar \
     -D mapreduce.job.reduces=$NUM_REDUCERS \
     -D mapreduce.job.name="ReverseIndex" \
-    -file $SCRIPT_DIR/$MAPPER \
-    -mapper $MAPPER \
-    -file $SCRIPT_DIR/$REDUCER \
-    -reducer $REDUCER \
+    -file "$MAPPER" \
+    -mapper "python3 $MAPPER" \
+    -file "combiner.py" \
+    -combiner "python3 combiner.py" \
+    -file "$REDUCER" \
+    -reducer "python3 $REDUCER" \
+    -file "stopwords.txt" \
     -input $INPUT_HDFS/* \
     -output $OUTPUT_HDFS
 

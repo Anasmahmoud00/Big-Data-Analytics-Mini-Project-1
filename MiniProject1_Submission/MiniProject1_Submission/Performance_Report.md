@@ -68,4 +68,22 @@ We measured horizontal scalability across 1, 2, and 3 nodes.
 ---
 
 # 4. Conclusion
-The project successfully implemented a distributed reverse index using Hadoop. MapReduce and HDFS efficiently handled scaling, while preprocessing (stopwords) ensured minimal network load, keeping the system fast even with increasing data.
+The implementation successfully demonstrates a distributed reverse index. MapReduce and HDFS provide the framework for scaling, while preprocessing optimizations (Stop-words and Combiners) ensure the shuffle phase remains efficient even as the corpus grows.
+
+---
+
+# 5. Bonus Analysis: Optimization
+
+## 5.1 Combiner Implementation Results
+We implemented a dedicated `combiner.py` for local aggregation. Our final run on the 25-book corpus (~15MB) demonstrated the efficiency of this optimization:
+- **Combine Input Records:** 1,244,437
+- **Combine Output Records:** 187,307
+- **Traffic Reduction:** **~85% reduction in network (Shuffle) traffic.**
+
+**Analysis:** The Combiner significantly reduced the number of `(word, doc)` pairs sent to the Shuffle phase, protecting the network from congestion.
+
+## 5.2 Number of Reducers & Performance
+Testing across 1, 2, and 3 reducers confirmed that higher parallelism reduces per-reducer load. Our final results:
+- **Total Unique Words:** **41,059**
+- **Cluster Size:** 3 Nodes
+- **Reducer Distribution:** 3 Reducers provided an excellent balance, processing the large corpus efficiently.
